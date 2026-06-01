@@ -485,7 +485,7 @@ async function searchStockData(ticker){
     headers:{"Content-Type":"application/json"},
     body:JSON.stringify({
       contents: [{ parts: [{ text: `Search the web for current technical stock data for "${ticker}" stock on today's date. I need: current price, today's change and change%, open/high/low/close, volume, 52-week high/low, RSI(14), 20-day MA, 60-day MA, 200-day MA, MACD, key support and resistance price levels, recent price trend description. Report all numbers found.` }]}],
-      tools: [{ googleSearch: {} }] // 구글 실시간 검색 가동
+      tools: [{ google_search: {} }] // 구글 실시간 검색 가동
     })
   });
   if(!res.ok) throw new Error(`검색 API 오류 (${res.status})`);
